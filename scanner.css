@@ -1,0 +1,56 @@
+/* Screenshot-inspired mobile POS barcode scanner */
+body.scanner-mode{background:#fff}
+body.scanner-mode .sidebar,body.scanner-mode .topbar,body.scanner-mode .footer{display:none!important}
+body.scanner-mode .layout{display:block;min-height:100dvh}
+body.scanner-mode .main{margin:0;padding:0;min-height:100dvh;width:100%;background:#fff}
+body.scanner-mode .alert{margin:8px}
+.pos-scanner{min-height:100dvh;background:#fff;color:#30332d;display:flex;flex-direction:column}
+.pos-camera{height:39vh;min-height:285px;max-height:520px;background:#171717;position:relative;overflow:hidden}
+.pos-camera-head{position:absolute;z-index:6;top:0;left:0;right:0;height:62px;display:grid;grid-template-columns:48px 1fr 48px;align-items:center;text-align:center;color:#fff;background:#382b29a8}
+.pos-camera-head a,.pos-camera-head button{color:white;text-decoration:none;border:0;background:transparent;font-size:34px;cursor:pointer}
+.pos-camera-head span{font-size:17px;font-weight:600}
+.pos-camera-head button{font-size:24px}
+.pos-camera-head button.active{color:#ffe18a}
+#camera-reader{position:absolute;inset:0;width:100%;height:100%;border:0!important;z-index:1}
+#camera-reader video{width:100%!important;height:100%!important;object-fit:cover!important}
+#camera-reader__dashboard{display:none!important}
+#camera-reader__scan_region{min-height:100%!important}
+.scan-target{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:min(72%,360px);height:112px;border:2px solid #5fd1b8;border-radius:13px;box-shadow:0 0 0 999px #0002;pointer-events:none}
+.scan-target:before,.scan-target:after,.scan-target i:before,.scan-target i:after{content:"";position:absolute;width:18px;height:18px;border-color:#5fd1b8;border-style:solid}
+.scan-target:before{top:-2px;left:-2px;border-width:3px 0 0 3px;border-radius:10px 0 0}
+.scan-target:after{top:-2px;right:-2px;border-width:3px 3px 0 0;border-radius:0 10px 0 0}
+.scan-target i:before{bottom:-2px;left:-2px;border-width:0 0 3px 3px;border-radius:0 0 0 10px}
+.scan-target i:after{bottom:-2px;right:-2px;border-width:0 3px 3px 0;border-radius:0 0 10px}
+.camera-caption{position:absolute;z-index:4;top:calc(50% + 70px);left:0;right:0;text-align:center;color:white;text-shadow:0 1px 4px #000;font-size:11px;padding:0 12px}
+.camera-controls{position:absolute;z-index:5;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:9px}
+.camera-controls button{border:1px solid #ffffffa8;border-radius:22px;padding:8px 15px;background:#252525b8;color:white;font-size:11px;font-weight:700}
+.camera-controls button:first-child{background:#0e6b5c;border-color:#0e6b5c}
+.pos-bill{display:flex;flex-direction:column;flex:1;min-height:61vh;background:#fff}
+.pos-bill-head{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-bottom:1px solid #ecece6}
+.pos-bill-head strong{font-size:20px;color:#0e6b5c}
+.pos-bill-head button{border:1px solid #c9e0db;background:#e3f1ee;color:#0e6b5c;border-radius:12px;padding:12px 23px;font-size:14px;font-weight:800;box-shadow:inset 0 -3px #b7d3cd}
+.pos-lookup{display:flex;gap:8px;padding:12px 16px 0}
+.pos-lookup input,.loose-panel input{flex:1;min-width:0;border:1px solid #deded5;border-radius:11px;padding:13px;font-size:13px}
+.pos-lookup button,.loose-panel button{border:0;border-radius:10px;background:#0e6b5c;color:#fff;padding:0 17px;font-weight:800}
+.scan-message{min-height:29px;padding:8px 18px 4px;color:#929292;font-size:10px}
+.scan-message.error{color:#b42318}.scan-message.success{color:#0e6b5c}
+.loose-panel{display:flex;gap:7px;padding:4px 16px 8px}.loose-panel[hidden]{display:none}
+.pos-found{margin:0 16px 8px;padding:10px;border:1px solid #cfe3de;background:#f1f8f6;border-radius:11px;display:flex;align-items:center;gap:10px}
+.pos-found>span{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#d5eae5;color:#0e6b5c}
+.pos-found div{min-width:0;flex:1}.pos-found b,.pos-found small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pos-found b{font-size:12px}.pos-found small{font-size:10px;color:#858585;margin-top:3px}.pos-found em{font-style:normal;color:#6d9654;font-size:10px}
+.pos-cart{flex:1;overflow:auto;max-height:34vh;padding:0 15px 14px}
+.pos-empty{min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#aaa}
+.pos-empty span{font-size:30px}.pos-empty b{font-size:13px;color:#888}.pos-empty small{font-size:10px}
+.pos-item{display:flex;align-items:center;gap:7px;padding:12px 3px;border-bottom:1px solid #efefe9}
+.pos-item-info{flex:1;min-width:0}.pos-item-info b,.pos-item-info small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pos-item-info b{font-size:12px}.pos-item-info small{font-size:10px;color:#888;margin-top:4px}
+.pos-qty{display:flex;align-items:center;gap:7px;border:1px solid #e6e6dc;border-radius:8px;padding:3px 5px}
+.pos-qty button{width:22px;height:22px;border:0;border-radius:6px;background:#e3f1ee;color:#0e6b5c;font-weight:800}.pos-qty button:disabled{opacity:.3}.pos-qty span{font-size:11px}
+.pos-subtotal{font-size:11px;white-space:nowrap}.pos-remove{border:0;background:transparent;color:#b0aaa0;font-size:19px}
+.pos-total{position:sticky;bottom:0;z-index:7;background:#fff;border-top:1px solid #e9e9e3;box-shadow:0 -4px 14px #00000008;padding:13px 20px calc(13px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pos-total span{display:block;color:#858585;font-size:12px;font-weight:700}.pos-total b{display:block;font-size:27px;color:#262626;margin-top:3px}
+.pos-total button{border:0;border-radius:11px;background:#0e6b5c;color:white;padding:13px 16px;font-size:12px;font-weight:800}
+.pos-total button:disabled{background:#c9c9bf;opacity:.8}.pos-total button span{display:inline;color:white}
+@media(min-width:800px){.pos-scanner{max-width:900px;margin:auto;border-left:1px solid #eee;border-right:1px solid #eee}.pos-camera{height:45vh}.pos-cart{max-height:30vh}}
+@media(max-width:420px){.pos-camera{height:38vh;min-height:270px}.pos-bill-head{padding:14px 16px}.pos-bill-head button{padding:11px 17px}.pos-total{padding-left:17px;padding-right:17px}}
+
+.pos-scanner label{font-weight:600;font-size:13px}.pos-scanner select{width:100%;padding:12px;border:1px solid #d6dedb;border-radius:10px}

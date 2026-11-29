@@ -1,0 +1,2 @@
+-- The schema is created and upgraded automatically by app.py (init_db) on every start.
+-- Run `python app.py` once to create database.db.
